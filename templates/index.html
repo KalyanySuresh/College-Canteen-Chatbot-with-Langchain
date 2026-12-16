@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#174c38">
+    <meta name="description" content="Your smart food companion for the ASIET canteen menu.">
+    <title>ASIET Canteen AI — Your smart food companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="mobile-scrim" id="mobile-scrim"></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand-lockup" href="/" aria-label="ASIET Canteen AI home">
+          <span class="brand-mark"><img src="{{ url_for('static', filename='images/asiet-mark.svg') }}" alt=""></span>
+          <span class="brand-copy"><strong>ASIET</strong><small>CANTEEN AI</small></span>
+          <span class="brand-seal">A</span>
+        </a>
+
+        <button class="new-chat-button" id="new-chat" type="button">
+          <span class="icon-plus" aria-hidden="true">+</span> New conversation
+          <span class="new-chat-shortcut">⌘ K</span>
+        </button>
+
+        <div class="sidebar-section">
+          <p class="sidebar-label">YOUR SPACE</p>
+          <button class="nav-link active" data-view="chat" type="button">
+            <span class="nav-icon">◷</span> Chat assistant
+          </button>
+          <div class="history-heading"><span>RECENT CHATS</span><button id="clear-history" type="button" aria-label="Clear chat history">Clear</button></div>
+          <div class="history-list" id="history-list"></div>
+        </div>
+
+        <div class="sidebar-section explore-section">
+          <p class="sidebar-label">EXPLORE THE MENU</p>
+          <button class="nav-link" data-view="menu" type="button">
+            <span class="nav-icon">◫</span> Full menu <span class="nav-chevron">↗</span>
+          </button>
+          <div class="category-nav" id="category-nav"></div>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-sparkle">✳</span>
+            <div><strong>Made for your cravings</strong><small>Menu answers, minus the guesswork.</small></div>
+          </div>
+          <button class="nav-link about-link" data-view="about" type="button"><span class="nav-icon">ⓘ</span> About the canteen</button>
+          <button class="nav-link feedback-link" id="feedback-button" type="button"><span class="nav-icon">♡</span> Feedback</button>
+          <div class="profile-row"><span class="profile-avatar">A</span><span><strong>ASIET community</strong><small>Food tastes better together</small></span><span class="profile-dots">···</span></div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button mobile-menu-button" id="mobile-menu" type="button" aria-label="Open navigation">☰</button>
+            <div class="topbar-title"><span class="breadcrumb">ASIET CANTEEN</span><span class="breadcrumb-divider">/</span><strong id="view-heading">AI ASSISTANT</strong></div>
+          </div>
+          <div class="topbar-right">
+            <span class="online-status"><i></i> READY TO HELP</span>
+            <button class="icon-button clear-chat-button" id="clear-chat" type="button" title="Clear conversation" aria-label="Clear conversation"><span>↻</span></button>
+          </div>
+        </header>
+
+        <section class="view-panel chat-view active" id="chat-view" aria-label="Canteen AI chat">
+          <div class="chat-scroll" id="chat-scroll">
+            <div class="welcome-content" id="welcome-content">
+              <div class="welcome-hero">
+                <div class="welcome-copy-block">
+                  <div class="welcome-kicker"><span class="kicker-line"></span> A LITTLE SOMETHING DELICIOUS</div>
+                  <h1>Cravings? <em>We've got you covered.</em></h1>
+                  <p class="welcome-copy">Your seat at the table starts here. Explore the ASIET menu, find a new favourite, or ask your food companion what sounds good.</p>
+                  <div class="welcome-meta"><span class="welcome-avatar"><img src="{{ url_for('static', filename='images/asiet-mark.svg') }}" alt=""></span><span>Thoughtful answers, <strong>straight from the menu</strong></span></div>
+                  <button class="hero-cta" data-question="Show me the full canteen menu." type="button">Ask what's cooking <span>↗</span></button>
+                </div>
+                <figure class="welcome-photo">
+                  <img src="{{ url_for('static', filename='images/food/thali.jpg') }}" alt="A traditional Indian thali with rice, breads, and sides">
+                  <div class="welcome-photo-shade"></div>
+                  <figcaption><small>AT THE ASIET TABLE</small><strong>A little comfort, a lot of flavour.</strong></figcaption>
+                  <span class="photo-stamp"><i>✳</i> MADE FOR THE MOMENT</span>
+                </figure>
+              </div>
+              <div class="suggestion-heading"><span>NOT SURE WHERE TO START?</span><span class="suggestion-heading-line"></span></div>
+              <div class="suggestion-grid">
+                <button class="suggestion-card" data-question="What lunch options are on the menu?"><span class="suggestion-photo"><img src="{{ url_for('static', filename='images/food/thali.jpg') }}" alt=""></span><span><small>THE MIDDAY FAVOURITE</small><strong>Explore lunch options</strong></span><i>↗</i></button>
+                <button class="suggestion-card" data-question="What chicken specialities are on the menu?"><span class="suggestion-photo"><img src="{{ url_for('static', filename='images/food/grilled.jpg') }}" alt=""></span><span><small>FOR THE CRAVING</small><strong>Chicken specialities</strong></span><i>↗</i></button>
+                <button class="suggestion-card" data-question="Show me the breakfast menu."><span class="suggestion-photo"><img src="{{ url_for('static', filename='images/food/dosa.jpg') }}" alt=""></span><span><small>START SLOW, EAT WELL</small><strong>Breakfast menu</strong></span><i>↗</i></button>
+                <button class="suggestion-card" data-question="Suggest vegetarian dishes from the menu."><span class="suggestion-photo"><img src="{{ url_for('static', filename='images/food/paneer-curry.jpg') }}" alt=""></span><span><small>FRESH & FEEL-GOOD</small><strong>Vegetarian picks</strong></span><i>↗</i></button>
+                <button class="suggestion-card" data-question="What coffees and beverages are on the menu?"><span class="suggestion-photo"><img src="{{ url_for('static', filename='images/food/latte.jpg') }}" alt=""></span><span><small>TAKE A LITTLE PAUSE</small><strong>Coffee & beverages</strong></span><i>↗</i></button>
+                <button class="suggestion-card" data-question="Show me the desserts on the menu."><span class="suggestion-photo"><img src="{{ url_for('static', filename='images/food/coffee-cake.jpg') }}" alt=""></span><span><small>SAVE ROOM FOR THIS</small><strong>Something sweet</strong></span><i>↗</i></button>
+              </div>
+              <div class="trust-note"><span>✦</span> Answers grounded in the ASIET menu <span class="trust-divider">·</span> Every price in rupees</div>
+            </div>
+            <div class="message-list" id="message-list" aria-live="polite"></div>
+          </div>
+
+          <div class="composer-wrap">
+            <div class="composer" id="composer">
+              <textarea id="question-input" rows="1" maxlength="1000" placeholder="Ask about a dish, price, or craving..." aria-label="Your message"></textarea>
+              <div class="composer-actions"><span class="composer-hint">Ask anything from the canteen menu <kbd>↵</kbd></span><button class="send-button" id="send-button" type="button" aria-label="Send message" disabled><span>↑</span></button></div>
+            </div>
+            <p class="disclaimer">ASIET Canteen AI can make mistakes. Please confirm details at the canteen counter.</p>
+          </div>
+        </section>
+
+        <section class="view-panel menu-view" id="menu-view" aria-label="Explore the canteen menu">
+          <div class="menu-heading-block">
+            <div class="menu-intro-copy">
+              <div class="welcome-kicker"><span class="kicker-line"></span> GOOD FOOD, RIGHT THIS WAY</div>
+              <h1>Find your next <em>favourite.</em></h1>
+              <p>From a quick bite between classes to a proper lunch. Explore the menu, with every dish and price straight from ASIET Canteen.</p>
+              <label class="menu-search"><span>⌕</span><input id="menu-search" type="search" placeholder="Search a dish, drink, or craving..." autocomplete="off"><kbd>⌘ F</kbd></label>
+            </div>
+            <figure class="menu-intro-photo">
+              <img src="{{ url_for('static', filename='images/food/biryani.jpg') }}" alt="A freshly served chicken biryani">
+              <div class="menu-photo-shade"></div>
+              <figcaption><small>STRAIGHT FROM THE MENU</small><strong>Good food brings us together.</strong></figcaption>
+              <span class="menu-photo-count"><strong id="menu-total">94</strong><small>priced favourites</small></span>
+            </figure>
+          </div>
+          <div class="menu-filter-row"><div class="menu-filters" id="menu-filters"></div><span class="item-count" id="item-count"></span></div>
+          <div class="menu-results" id="menu-results"></div>
+          <div class="menu-empty" id="menu-empty" hidden><span>⌕</span><strong>Nothing on the menu by that name.</strong><p>Try another dish or search term.</p></div>
+          <p class="menu-footnote">Prices and dishes shown as listed on the ASIET canteen menu. <span>Food photography via Unsplash</span></p>
+        </section>
+
+        <section class="view-panel about-view" id="about-view" aria-label="About the ASIET canteen">
+          <div class="about-card">
+            <span class="about-ornament">✳</span>
+            <div class="welcome-kicker"><span class="kicker-line"></span> A PLACE AT THE TABLE <span class="kicker-line"></span></div>
+            <h1>Good food. <em>Good company.</em></h1>
+            <p class="about-lead">The ASIET canteen brings together students, faculty, and staff over familiar favourites and something new to try.</p>
+            <div class="about-facts">
+              <article><span>◷</span><div><small>WHEN TO VISIT</small><strong>During regular college hours</strong><p>Breakfast and beverages in the morning, lunch in the afternoon, with snacks available throughout the day.</p></div></article>
+              <article><span>↗</span><div><small>PAY YOUR WAY</small><strong>Cash, UPI, Google Pay & PhonePe</strong><p>Remember to collect your bill after making a payment.</p></div></article>
+              <article><span>♡</span><div><small>MADE FOR THE COMMUNITY</small><strong>Feedback is always welcome</strong><p>Share suggestions about food, cleanliness, pricing, or service with the canteen management.</p></div></article>
+              <article><span>⌂</span><div><small>TAKE A LITTLE WITH YOU</small><strong>Parcel service available</strong><p>Ask at the billing counter; a packing charge may apply.</p></div></article>
+            </div>
+            <button class="about-chat-cta" id="about-chat-cta" type="button">Ask the canteen assistant <span>→</span></button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+  </body>
+</html>
